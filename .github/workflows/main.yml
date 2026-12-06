@@ -1,0 +1,27 @@
+
+name: Build C++ to Windows EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup MinGW
+        uses: egor-tensin/setup-mingw@v2
+
+      - name: Compile C++ to EXE
+        run: g++ main.cpp -o main.exe -static -std=c++17
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: main-exe
+          path: main.exe
