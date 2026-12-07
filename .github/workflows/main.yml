@@ -3,7 +3,9 @@ name: Build C++ Windows EXE
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+
   workflow_dispatch:
 
 jobs:
@@ -11,22 +13,39 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout repository
+      # Mengambil source code dari repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # Instalasi MinGW
       - name: Setup MinGW
         uses: egor-tensin/setup-mingw@v3
         with:
           platform: x64
 
-      - name: Check compiler
+      # Memeriksa compiler
+      - name: Check GCC Version
         run: g++ --version
 
+      # Compile C++ menjadi EXE
       - name: Compile C++
-        run: g++ main.cpp -o program.exe -std=c++17 -O2
+        run: |
+          g++ main.cpp -o program.exe -std=c++17 -O2 -static -static-libgcc -static-libstdc++
 
-      - name: Upload EXE
+      # Memeriksa hasil kompilasi
+      - name: Check EXE
+        run: |
+          if (Test-Path program.exe) {
+            Write-Host "Build berhasil!"
+          } else {
+            Write-Error "Build gagal!"
+            exit 1
+          }
+
+      # Upload hasil EXE
+      - name: Upload Windows EXE
         uses: actions/upload-artifact@v4
         with:
           name: Windows-EXE
           path: program.exe
+          if-no-files-found: error
