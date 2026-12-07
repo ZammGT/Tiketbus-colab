@@ -29,11 +29,26 @@ void pesanTiket(string tujuan, int harga) {
             int diskon = 0, hargaAkhir = harga;
             string keterangan = "";
 
-            if (umur[i] <= 15) {
+            if (umur[i] >= 50) {
+                diskon = harga * 50 / 100; 
+                hargaAkhir = harga - diskon;
+                totalDiskon += diskon;
+                keterangan = " (Diskon 50%)";
+            }
+            else if (umur[i]>15){
+                keterangan = " (Harga Normal)";
+            }
+            else if(umur[i]>5){
                 diskon = harga * 10 / 100; 
                 hargaAkhir = harga - diskon;
                 totalDiskon += diskon;
                 keterangan = " (Diskon 10%)";
+            }
+            else{
+                diskon = harga * 100 / 100; 
+                hargaAkhir = harga - diskon;
+                totalDiskon += diskon;
+                keterangan = " (Tidak Dipungut Biaya)";
             }
             total += hargaAkhir;
 
